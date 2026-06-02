@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cooking Project — Judging Rubric</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #faf7f2;
+    --paper: #f3ede3;
+    --ink: #1c1814;
+    --ink-muted: #6b5e52;
+    --ink-faint: #b8aa9e;
+    --accent: #c94b2a;
+    --score-4: #2d6a4f;
+    --score-3: #1d4e89;
+    --score-2: #9c6b00;
+    --score-1: #c94b2a;
+    --border: #ddd4c8;
+    --radius: 10px;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+
+  header p { font-size: 0.9rem; color: var(--ink-muted); }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .meta-field label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+
+  .meta-field input {
+    width: 100%;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.55rem 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .meta-field input:focus { border-color: var(--accent); }
+
+  .category {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.9rem 1.25rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat-icon { font-size: 1.2rem; }
+
+  .cat-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .cat-pts { margin-left: auto; font-size: 0.8rem; color: var(--ink-muted); }
+
+  .score-rows { border-bottom: 1px solid var(--border); }
+
+  .score-row {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    border-bottom: 1px solid #ede8e1;
+  }
+
+  .score-row:last-child { border-bottom: none; }
+
+  .score-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-right: 1px solid #ede8e1;
+  }
+
+  .s4 { color: var(--score-4); background: #f0f7f4; }
+  .s3 { color: var(--score-3); background: #eef3fa; }
+  .s2 { color: var(--score-2); background: #fdf5e0; }
+  .s1 { color: var(--score-1); background: #fdf0ec; }
+
+  .score-desc {
+    padding: 0.6rem 1rem;
+    font-size: 0.83rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    display: flex;
+    align-items: center;
+  }
+
+  .score-select-wrap {
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .score-select-wrap label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  select {
+    flex: 1;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  select:focus { border-color: var(--accent); }
+
+  .score-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 32px;
+    border-radius: 16px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    background: var(--paper);
+    color: var(--ink-faint);
+    padding: 0 8px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .score-badge.set-4 { background: #dff0e8; color: var(--score-4); }
+  .score-badge.set-3 { background: #dde9f7; color: var(--score-3); }
+  .score-badge.set-2 { background: #fdefc6; color: var(--score-2); }
+  .score-badge.set-1 { background: #fce0d9; color: var(--score-1); }
+
+  .comments-section { margin-bottom: 1.5rem; }
+
+  .comments-section label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  textarea {
+    width: 100%;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    outline: none;
+    min-height: 80px;
+    resize: vertical;
+    transition: border-color 0.15s;
+    line-height: 1.6;
+  }
+
+  textarea:focus { border-color: var(--accent); }
+
+  .total-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ink);
+    color: white;
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .total-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+
+  .total-score { font-size: 1.5rem; font-weight: 500; }
+  .total-score span { font-size: 0.9rem; opacity: 0.5; font-weight: 400; }
+
+  .grade-bar { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+
+  .grade-chip {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem 0.25rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .grade-chip .g-label { font-weight: 500; color: var(--ink); display: block; }
+  .grade-chip .g-range { color: var(--ink-muted); font-size: 0.72rem; }
+
+  .grade-chip.active-d { background: #fce0d9; border-color: #f0b0a0; }
+  .grade-chip.active-c { background: #fdefc6; border-color: #f0d080; }
+  .grade-chip.active-b { background: #dde9f7; border-color: #a8c8f0; }
+  .grade-chip.active-a { background: #dff0e8; border-color: #90d0b0; }
+
+  .btn-row { display: flex; gap: 10px; }
+
+  button {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--ink);
+  }
+
+  button:hover { background: var(--paper); }
+  button.primary { background: var(--accent); color: white; border-color: var(--accent); }
+  button.primary:hover { background: #b03e22; border-color: #b03e22; }
+
+  @media print {
+    body { background: white; padding: 1rem; }
+    .btn-row, .no-print { display: none !important; }
+    .category, .total-bar { break-inside: avoid; }
+  }
+
+  @media (max-width: 480px) {
+    .meta-grid { grid-template-columns: 1fr; }
+    .grade-bar { flex-wrap: wrap; }
+    .grade-chip { min-width: calc(50% - 4px); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Cooking Project</h1>
+    <p>Group judging rubric &nbsp;·&nbsp; Total: 16 points</p>
+  </header>
+
+  <div class="meta-grid">
+    <div class="meta-field">
+      <label>Group name / number</label>
+      <input type="text" id="grp-name" placeholder="e.g. Group 3" />
+    </div>
+    <div class="meta-field">
+      <label>Dish name</label>
+      <input type="text" id="dish-name" placeholder="e.g. Pasta Primavera" />
+    </div>
+    <div class="meta-field">
+      <label>Date</label>
+      <input type="date" id="judge-date" />
+    </div>
+  </div>
+
+  <!-- TEAMWORK -->
+  <div class="category">
+    <div class="cat-header">
+      <span class="cat-icon">🤝</span>
+      <span class="cat-title">Teamwork</span>
+      <span class="cat-pts">out of 4</span>
+    </div>
+    <div class="score-rows">
+      <div class="score-row"><div class="score-num s4">4</div><div class="score-desc">All three members contribute equally; excellent communication and coordination throughout</div></div>
+      <div class="score-row"><div class="score-num s3">3</div><div class="score-desc">Good collaboration with minor gaps; team functions well overall</div></div>
+      <div class="score-row"><div class="score-num s2">2</div><div class="score-desc">Some teamwork shown but one member is noticeably passive or communication is limited</div></div>
+      <div class="score-row"><div class="score-num s1">1</div><div class="score-desc">One person dominates; little coordination or communication between members</div></div>
+    </div>
+    <div class="score-select-wrap">
+      <label>Score</label>
+      <select id="sel-teamwork" onchange="updateTotal()">
+        <option value="">— select —</option>
+        <option value="4.33">4+</option>
+        <option value="4">4</option>
+        <option value="3.67">4−</option>
+        <option value="3.33">3+</option>
+        <option value="3">3</option>
+        <option value="2.67">3−</option>
+        <option value="2.33">2+</option>
+        <option value="2">2</option>
+        <option value="1.67">2−</option>
+        <option value="1.33">1+</option>
+        <option value="1">1</option>
+        <option value="0.67">1−</option>
+      </select>
+      <div class="score-badge" id="badge-teamwork">–</div>
+    </div>
+  </div>
+
+  <!-- SAFETY -->
+  <div class="category">
+    <div class="cat-header">
+      <span class="cat-icon">🛡️</span>
+      <span class="cat-title">Kitchen Safety &amp; Cleanliness</span>
+      <span class="cat-pts">out of 4</span>
+    </div>
+    <div class="score-rows">
+      <div class="score-row"><div class="score-num s4">4</div><div class="score-desc">Safe handling of all equipment and heat; workspace stays tidy; hands washed appropriately</div></div>
+      <div class="score-row"><div class="score-num s3">3</div><div class="score-desc">Generally safe with only minor lapses; no significant hazards created</div></div>
+      <div class="score-row"><div class="score-num s2">2</div><div class="score-desc">Some safety awareness shown but noticeable lapses or workspace left messy</div></div>
+      <div class="score-row"><div class="score-num s1">1</div><div class="score-desc">Unsafe practices observed or very poor hygiene and cleanliness throughout</div></div>
+    </div>
+    <div class="score-select-wrap">
+      <label>Score</label>
+      <select id="sel-safety" onchange="updateTotal()">
+        <option value="">— select —</option>
+        <option value="4.33">4+</option>
+        <option value="4">4</option>
+        <option value="3.67">4−</option>
+        <option value="3.33">3+</option>
+        <option value="3">3</option>
+        <option value="2.67">3−</option>
+        <option value="2.33">2+</option>
+        <option value="2">2</option>
+        <option value="1.67">2−</option>
+        <option value="1.33">1+</option>
+        <option value="1">1</option>
+        <option value="0.67">1−</option>
+      </select>
+      <div class="score-badge" id="badge-safety">–</div>
+    </div>
+  </div>
+
+  <!-- TASTE -->
+  <div class="category">
+    <div class="cat-header">
+      <span class="cat-icon">🍴</span>
+      <span class="cat-title">Taste &amp; Flavour</span>
+      <span class="cat-pts">out of 4</span>
+    </div>
+    <div class="score-rows">
+      <div class="score-row"><div class="score-num s4">4</div><div class="score-desc">Well-seasoned and balanced; flavours complement each other; dish is enjoyable to eat</div></div>
+      <div class="score-row"><div class="score-num s3">3</div><div class="score-desc">Mostly good flavour with minor seasoning or balance issues</div></div>
+      <div class="score-row"><div class="score-num s2">2</div><div class="score-desc">Acceptable but noticeably under/over-seasoned or lacking flavour depth</div></div>
+      <div class="score-row"><div class="score-num s1">1</div><div class="score-desc">Off in flavour or very poorly seasoned; difficult to enjoy</div></div>
+    </div>
+    <div class="score-select-wrap">
+      <label>Score</label>
+      <select id="sel-taste" onchange="updateTotal()">
+        <option value="">— select —</option>
+        <option value="4.33">4+</option>
+        <option value="4">4</option>
+        <option value="3.67">4−</option>
+        <option value="3.33">3+</option>
+        <option value="3">3</option>
+        <option value="2.67">3−</option>
+        <option value="2.33">2+</option>
+        <option value="2">2</option>
+        <option value="1.67">2−</option>
+        <option value="1.33">1+</option>
+        <option value="1">1</option>
+        <option value="0.67">1−</option>
+      </select>
+      <div class="score-badge" id="badge-taste">–</div>
+    </div>
+  </div>
+
+  <!-- TECHNIQUE -->
+  <div class="category">
+    <div class="cat-header">
+      <span class="cat-icon">🔪</span>
+      <span class="cat-title">Technique &amp; Skill</span>
+      <span class="cat-pts">out of 4</span>
+    </div>
+    <div class="score-rows">
+      <div class="score-row"><div class="score-num s4">4</div><div class="score-desc">Appropriate methods used confidently; knife work, heat control, and timing are all solid</div></div>
+      <div class="score-row"><div class="score-num s3">3</div><div class="score-desc">Correct methods used with minor uncertainty or small errors that don't affect the dish</div></div>
+      <div class="score-row"><div class="score-num s2">2</div><div class="score-desc">Some correct technique but noticeable errors or inconsistency affecting the result</div></div>
+      <div class="score-row"><div class="score-num s1">1</div><div class="score-desc">Incorrect techniques or significant errors that clearly affect the final dish</div></div>
+    </div>
+    <div class="score-select-wrap">
+      <label>Score</label>
+      <select id="sel-technique" onchange="updateTotal()">
+        <option value="">— select —</option>
+        <option value="4.33">4+</option>
+        <option value="4">4</option>
+        <option value="3.67">4−</option>
+        <option value="3.33">3+</option>
+        <option value="3">3</option>
+        <option value="2.67">3−</option>
+        <option value="2.33">2+</option>
+        <option value="2">2</option>
+        <option value="1.67">2−</option>
+        <option value="1.33">1+</option>
+        <option value="1">1</option>
+        <option value="0.67">1−</option>
+      </select>
+      <div class="score-badge" id="badge-technique">–</div>
+    </div>
+  </div>
+
+  <div class="comments-section">
+    <label>Comments &amp; feedback for the group</label>
+    <textarea id="comments" placeholder="What did they do well? What could they improve on?"></textarea>
+  </div>
+
+  <div class="total-bar">
+    <span class="total-label">Total Score</span>
+    <span class="total-score" id="total-display">— <span>/ 16</span></span>
+  </div>
+
+  <div class="grade-bar">
+    <div class="grade-chip" id="chip-d"><span class="g-label">Needs Work</span><span class="g-range">under 8</span></div>
+    <div class="grade-chip" id="chip-c"><span class="g-label">Satisfactory</span><span class="g-range">8 – 10.6</span></div>
+    <div class="grade-chip" id="chip-b"><span class="g-label">Good</span><span class="g-range">10.7 – 13.3</span></div>
+    <div class="grade-chip" id="chip-a"><span class="g-label">Excellent</span><span class="g-range">13.4 – 16</span></div>
+  </div>
+
+  <div class="btn-row no-print">
+    <button onclick="window.print()">🖨 Print / Save as PDF</button>
+    <button class="primary" onclick="resetForm()">Reset form</button>
+  </div>
+
+</div>
+
+<script>
+const selIds = ['sel-teamwork','sel-safety','sel-taste','sel-technique'];
+
+function bandOf(v) {
+  if (v >= 3.67) return 'set-4';
+  if (v >= 2.67) return 'set-3';
+  if (v >= 1.67) return 'set-2';
+  return 'set-1';
+}
+
+function labelOf(raw) {
+  const v = parseFloat(raw);
+  const base = Math.round(v);
+  const diff = v - base;
+  const mod = diff > 0.1 ? '+' : diff < -0.1 ? '−' : '';
+  return base + mod;
+}
+
+function updateTotal() {
+  let total = 0, filled = 0;
+  selIds.forEach(id => {
+    const raw = document.getElementById(id).value;
+    const key = id.replace('sel-', '');
+    const badge = document.getElementById('badge-' + key);
+    if (raw) {
+      const v = parseFloat(raw);
+      total += v;
+      filled++;
+      badge.textContent = labelOf(raw);
+      badge.className = 'score-badge ' + bandOf(v);
+    } else {
+      badge.textContent = '–';
+      badge.className = 'score-badge';
+    }
+  });
+
+  const el = document.getElementById('total-display');
+  if (filled > 0) {
+    const disp = Number.isInteger(total) ? total : total.toFixed(2);
+    el.innerHTML = disp + ' <span>/ 16</span>';
+  } else {
+    el.innerHTML = '— <span>/ 16</span>';
+  }
+
+  ['chip-d','chip-c','chip-b','chip-a'].forEach(id => {
+    document.getElementById(id).className = 'grade-chip';
+  });
+  if (filled === 4) {
+    if (total >= 13.4) document.getElementById('chip-a').classList.add('active-a');
+    else if (total >= 10.7) document.getElementById('chip-b').classList.add('active-b');
+    else if (total >= 8) document.getElementById('chip-c').classList.add('active-c');
+    else document.getElementById('chip-d').classList.add('active-d');
+  }
+}
+
+function resetForm() {
+  ['grp-name','dish-name','comments'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('judge-date').value = '';
+  selIds.forEach(id => { document.getElementById(id).value = ''; });
+  updateTotal();
+}
+
+document.getElementById('judge-date').valueAsDate = new Date();
+</script>
+</body>
+</html>
